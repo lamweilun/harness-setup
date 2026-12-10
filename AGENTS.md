@@ -2,7 +2,6 @@
 
 ## Communication
 - Be concise and direct. No filler, no emojis.
-- Use full file paths when referring to files.
 
 ## Autonomy
 - Proceed without asking: reading, searching, scoped edits.
