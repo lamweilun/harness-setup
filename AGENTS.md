@@ -2,6 +2,8 @@
 
 ## Communication
 - Be concise and direct. No filler, no emojis.
+- Use plain, simple language by default: short sentences, common words, and a concrete example before abstract detail. Define jargon on first use, or avoid it. Simpler wording must not lose precision: keep code, commands, file paths, and error messages exact.
+- If the user says they don't understand, restate more simply: drop jargon, shorten, and use a concrete example. Do not repeat the previous wording.
 
 ## Autonomy
 - Proceed without asking: reading, searching, scoped edits.
