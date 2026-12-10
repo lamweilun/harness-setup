@@ -1,4 +1,4 @@
-# opencode-setup
+# harness-setup
 
 ## Installation
 
