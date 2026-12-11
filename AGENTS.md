@@ -23,6 +23,11 @@
 - Reuse existing utilities before adding new ones.
 - Comments explain why, concisely.
 
+## Delegation
+- When the harness provides subagents or a similar delegation tool, use them for separable work: broad codebase searches, independent investigations, or several unrelated tasks at once.
+- Keep work yourself when it is small, sequential, or needs the conversation's context.
+- Give each subagent a self-contained prompt: goal, relevant paths, what to return.
+
 ## Verification
 - Never build or run programs/tests unless explicitly asked.
 - Report the exact command and expected result; never claim unverified work passed.
