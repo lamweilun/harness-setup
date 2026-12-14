@@ -4,7 +4,6 @@ description: Read-only researcher for locating code, symbols, files, and flow,
   external information is needed. Use when facts are unknown or a slice needs
   codebase context. Returns findings with file and line references without
   editing files
-model: command-code/deepseek/deepseek-v4.1-flash-fast#low
 mode: subagent
 permissions:
   - action: edit

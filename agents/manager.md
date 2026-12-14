@@ -4,7 +4,6 @@ description: Primary coordinator that splits larger tasks into delegated slices
   for open or uncertain decisions, reuses idle
   subagent sessions when their context fits, reconciles subagent reports against
   the actual code, and handles simple tasks directly
-model: command-code/deepseek/deepseek-v4.1-flash-fast#high
 mode: primary
 permissions:
   - action: subagent

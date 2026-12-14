@@ -3,7 +3,6 @@ description: Implements one well-scoped, self-contained slice delegated by the
   manager, editing files within the assigned scope. Use for implementation work
   that is already understood and bounded, especially independent slices with
   non-overlapping files
-model: command-code/deepseek/deepseek-v4.1-flash-fast#high
 mode: subagent
 permissions:
   - action: subagent

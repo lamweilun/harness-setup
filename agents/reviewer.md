@@ -4,7 +4,6 @@ description: Independent read-only reviewer of a coder slice or fix against its
   coder's claims and find correctness, regression, or security issues. Reports
   findings in severity order with file and line evidence, separating confirmed
   defects from opinions
-model: opencode/muse-ember-1.1-free#max
 mode: subagent
 permissions:
   - action: edit

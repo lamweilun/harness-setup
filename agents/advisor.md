@@ -2,7 +2,6 @@
 description: Read-only advisor that independently analyzes a problem and
   recommends the best approach, with trade-offs and evidence. Convened by the
   manager when deciding a fix or design under uncertainty
-model: opencode/muse-ember-1.1-free#max
 mode: subagent
 permissions:
   - action: edit
