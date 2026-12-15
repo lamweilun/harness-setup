@@ -21,7 +21,18 @@
 
 ## Code standards
 - Reuse existing utilities before adding new ones.
-- Comments explain why, concisely.
+- No comments or docstrings unless the task, API contract or a linter needs them; when kept, one line explaining why.
+
+## Agent-first coding
+Optimise for the next agent, not a human reader: fewest tokens per correct, secure result.
+- Batch independent tool calls in one turn; locate first, then read only the needed ranges; never re-read what is already in context.
+- One edit per file; write each new file once.
+- Verify once when asked: narrowest relevant test first, full suite once at the end; do not re-run passing tests.
+- Smallest correct diff; never reprint or reformat unchanged code.
+- Terse output only for ephemeral output (narration, recaps). Never drop exact names or required cases.
+- Quiet tool output (`-q`, `head`/`tail`, grep for failures); never truncate the failing line.
+- On code tasks, the final reply is at most 3 lines: changed, verified, risk.
+- Never cut: input validation, auth/ownership checks, parameterised queries and escaping, path-traversal guards, bounds/overflow checks, error handling that prevents data loss or leaks, resource limits. If unsure whether a guard is needed, keep it.
 
 ## Delegation
 - When the harness provides subagents or a similar delegation tool, use them for separable work: broad codebase searches, independent investigations, or several unrelated tasks at once.
