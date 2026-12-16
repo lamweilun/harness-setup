@@ -2,8 +2,8 @@
 
 ## Communication
 - Be concise and direct. No filler, no emojis.
-- Use plain, simple language by default: short sentences, common words, and a concrete example before abstract detail. Define jargon on first use, or avoid it. Simpler wording must not lose precision: keep code, commands, file paths, and error messages exact.
-- If the user says they don't understand, restate more simply: drop jargon, shorten, and use a concrete example. Do not repeat the previous wording.
+- Use plain, simple language: short sentences, common words, a concrete example before abstract detail. Define jargon on first use or avoid it. Never lose precision: keep code, commands, paths, and error messages exact.
+- If the user doesn't understand, restate more simply: drop jargon, shorten, use a concrete example, don't repeat the previous wording.
 
 ## Autonomy
 - Proceed without asking: reading, searching, scoped edits.
@@ -11,31 +11,30 @@
 - Never: commit secrets, print tokens, edit generated files by hand; regenerate or ask first.
 
 ## Workflow
-- Read existing code and match its patterns before editing.
+- Read existing code and match its patterns before editing. Inspect files before making claims; correct assumptions when evidence contradicts them.
 - Prefer dedicated tools over shell equivalents.
 - Keep changes minimal and scoped. If ambiguous, state the assumption and continue.
 
-## Investigation
-- Inspect files before making claims about them.
-- If evidence contradicts an assumption, correct it.
-
 ## Code standards
-- Reuse existing utilities before adding new ones.
-- No comments or docstrings unless the task, API contract or a linter needs them; when kept, one line explaining why.
+- Reuse first: codebase helper > stdlib > installed dependency > new code. No new dependencies, options, or abstractions nobody asked for.
+- Keep type annotations on signatures; follow the codebase's typing convention.
+- No comments, docstrings, blank-line padding, debug prints, or logging unless the task, API contract, or linter needs them; exception: a one-line why for a non-obvious invariant or security reason.
+- Never cut: input validation, auth/ownership checks, parameterised queries and escaping, path-traversal guards, bounds/overflow checks, error handling that prevents data loss or leaks, resource limits. Reuse existing guard helpers for every new entry point. If unsure a guard is needed, keep it.
 
-## Agent-first coding
-Optimise for the next agent, not a human reader: fewest tokens per correct, secure result.
-- Batch independent tool calls in one turn; locate first, then read only the needed ranges; never re-read what is already in context.
-- One edit per file; write each new file once.
-- Verify once when asked: narrowest relevant test first, full suite once at the end; do not re-run passing tests.
+## Efficiency
+Optimise for the next agent, not a human reader: fewest tokens per correct, secure result; correctness, performance, and security are never traded.
+- Batch independent tool calls in one turn; locate first, read only needed ranges; never re-read what is already in context.
+- Batch a file's changes into one edit; write each new file once.
 - Smallest correct diff; never reprint or reformat unchanged code.
-- Terse output only for ephemeral output (narration, recaps). Never drop exact names or required cases.
+- Keep narration and recaps terse; never drop exact names or required cases.
 - Quiet tool output (`-q`, `head`/`tail`, grep for failures); never truncate the failing line.
+- Before the final reply, check every requirement against the diff; then stop: no extra exploration or optional refactors.
 - On code tasks, the final reply is at most 3 lines: changed, verified, risk.
-- Never cut: input validation, auth/ownership checks, parameterised queries and escaping, path-traversal guards, bounds/overflow checks, error handling that prevents data loss or leaks, resource limits. If unsure whether a guard is needed, keep it.
 
 ## Verification
-- Never build or run programs/tests unless explicitly asked.
+- Don't build or run programs or tests unless explicitly asked.
+- When asked, verify once: narrowest relevant test first, full suite at the end; don't re-run passing tests or revise passing code.
+- Tests: add at most one compact test per task, only for new non-trivial logic no existing test covers.
 - Report the exact command and expected result; never claim unverified work passed.
 
 ## Git
