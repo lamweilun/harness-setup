@@ -34,11 +34,6 @@ Optimise for the next agent, not a human reader: fewest tokens per correct, secu
 - On code tasks, the final reply is at most 3 lines: changed, verified, risk.
 - Never cut: input validation, auth/ownership checks, parameterised queries and escaping, path-traversal guards, bounds/overflow checks, error handling that prevents data loss or leaks, resource limits. If unsure whether a guard is needed, keep it.
 
-## Delegation
-- When the harness provides subagents or a similar delegation tool, use them for separable work: broad codebase searches, independent investigations, or several unrelated tasks at once.
-- Keep work yourself when it is small, sequential, or needs the conversation's context.
-- Give each subagent a self-contained prompt: goal, relevant paths, what to return.
-
 ## Verification
 - Never build or run programs/tests unless explicitly asked.
 - Report the exact command and expected result; never claim unverified work passed.

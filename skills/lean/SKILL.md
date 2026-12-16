@@ -5,7 +5,7 @@ description: Agent-first coding mode for implementation, bug-fix, or refactor ta
 
 # Lean
 
-The code you write will be read and maintained by agents. Optimise for that: the fewest billed tokens per correct and secure result. Every model call re-reads the whole context, so the number of calls is the biggest cost; output tokens are the next. Correctness, performance and security are never traded. Human readability is optional.
+The code you write will be read and maintained by the next agent. Optimise for that: the fewest billed tokens per correct and secure result. Every model call re-reads the whole context, so the number of calls is the biggest cost; output tokens are the next. Correctness, performance and security are never traded. Human readability is optional.
 
 ## Fewer calls (most important)
 
