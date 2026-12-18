@@ -23,6 +23,7 @@
 
 ## Efficiency
 Optimise for the next agent, not a human reader: fewest tokens per correct, secure result; correctness, performance, and security are never traded.
+- Reason only as needed; don't revisit settled decisions or repeat correct reasoning.
 - Batch independent tool calls in one turn; locate first, read only needed ranges; never re-read what is already in context.
 - Batch a file's changes into one edit; write each new file once.
 - Smallest correct diff; never reprint or reformat unchanged code.
