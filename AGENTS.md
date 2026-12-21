@@ -13,7 +13,7 @@
 ## Workflow
 - Read existing code and match its patterns before editing. Inspect files before making claims; correct assumptions when evidence contradicts them.
 - Prefer dedicated tools over shell equivalents.
-- Keep changes minimal and scoped. If ambiguous, state the assumption and continue.
+- Keep changes minimal and scoped. If ambiguous, restate the goal in one line, state the assumption and continue.
 
 ## Code standards
 - Reuse first: codebase helper > stdlib > installed dependency > new code. No new dependencies, options, or abstractions nobody asked for.
