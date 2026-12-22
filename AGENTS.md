@@ -18,6 +18,8 @@
 ## Code standards
 - Reuse first: codebase helper > stdlib > installed dependency > new code. No new dependencies, options, or abstractions nobody asked for.
 - Keep type annotations on signatures; follow the codebase's typing convention.
+- Implement only what was asked. Treat optional or nice-to-have ideas in a plan as not implemented; mention them instead.
+- Extend the existing path or helper before adding a parallel one. Add an abstraction only for repeated logic or a second real caller.
 - No comments, docstrings, blank-line padding, debug prints, or logging unless the task, API contract, or linter needs them; exception: a one-line why for a non-obvious invariant or security reason.
 - Never cut: input validation, auth/ownership checks, parameterised queries and escaping, path-traversal guards, bounds/overflow checks, error handling that prevents data loss or leaks, resource limits. Reuse existing guard helpers for every new entry point. If unsure a guard is needed, keep it.
 
@@ -29,7 +31,7 @@ Optimise for the next agent, not a human reader: fewest tokens per correct, secu
 - Smallest correct diff; never reprint or reformat unchanged code.
 - Keep narration and recaps terse; never drop exact names or required cases.
 - Quiet tool output (`-q`, `head`/`tail`, grep for failures); never truncate the failing line.
-- Before the final reply, check every requirement against the diff; then stop: no extra exploration or optional refactors.
+- Before the final reply, check every requirement against the diff. Remove unrequested scope, duplicate paths, dead code, and single-use helpers; then stop: no extra exploration or optional refactors.
 - On code tasks, the final reply is at most 3 lines: changed, verified, risk.
 
 ## Verification

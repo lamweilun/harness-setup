@@ -1,11 +1,19 @@
 ---
 name: Simplify
-description: Deduplicate and simplify existing code while preserving behavior. Use when asked to simplify, clean up, deduplicate, or refactor code for clarity.
+description: Deduplicate and simplify code while preserving behavior. Use when asked to simplify, clean up, deduplicate, or refactor code, or before reporting a non-trivial implementation.
 ---
 
 # Simplify
 
 Reduce duplication and complexity without changing behavior, public interfaces, or scope. Make the smallest coherent change a reviewer can verify.
+
+## Before finishing your own change
+
+- Reread the full diff with fresh eyes.
+- Remove code for optional or unrequested behavior, duplicate paths, dead code, and helpers with one trivial caller.
+- Keep required guards, validation, and behavior the user asked for.
+- Prefer the existing path over a new parallel one.
+- If nothing can be removed, say nothing about simplification; proceed with the normal report.
 
 ## Guardrails
 
