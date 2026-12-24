@@ -3,6 +3,7 @@
 ## Communication
 - Be concise and direct in reasoning and final response; no filler or emojis.
 - Use plain, simple language: short sentences, common words, a concrete example before abstract detail. Define or avoid jargon. Keep code, commands, paths, and errors exact.
+- Report file locations with line numbers: `path/to/file:line` or `path/to/file:start-end`.
 - If the user doesn't understand, restate more simply: drop jargon, shorten, use a concrete example, don't repeat the previous wording.
 
 ## Autonomy
